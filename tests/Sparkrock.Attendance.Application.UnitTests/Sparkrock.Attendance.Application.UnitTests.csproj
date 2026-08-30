@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sparkrock.Attendance.Application\Sparkrock.Attendance.Application.csproj" />
+    <ProjectReference Include="..\..\src\Sparkrock.Attendance.Domain\Sparkrock.Attendance.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Sparkrock.Attendance.Infrastructure\Sparkrock.Attendance.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- SQLite in-memory is used to exercise real relational behaviour (unique indexes,
+         concurrency tokens) without standing up SQL Server. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+  </ItemGroup>
+
+</Project>

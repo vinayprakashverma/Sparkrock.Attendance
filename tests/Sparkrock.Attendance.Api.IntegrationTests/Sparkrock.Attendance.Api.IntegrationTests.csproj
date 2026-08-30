@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sparkrock.Attendance.Api\Sparkrock.Attendance.Api.csproj" />
+    <ProjectReference Include="..\..\src\Sparkrock.Attendance.Infrastructure\Sparkrock.Attendance.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Sparkrock.Attendance.Application\Sparkrock.Attendance.Application.csproj" />
+    <ProjectReference Include="..\..\src\Sparkrock.Attendance.Domain\Sparkrock.Attendance.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+  </ItemGroup>
+
+</Project>

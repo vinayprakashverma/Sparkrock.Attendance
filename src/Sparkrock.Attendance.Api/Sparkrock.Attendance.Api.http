@@ -1,0 +1,43 @@
+@host = https://localhost:7272
+@schoolId = 5c8000cf-0000-0000-0000-00000000da01
+@ada = 57000000-0000-0000-0000-000000000001
+
+### 1. Get a development bearer token (Development environment only)
+# @name devToken
+POST {{host}}/dev/token
+Content-Type: application/json
+
+{
+  "userId": "teacher@demo",
+  "scope": "attendance:read attendance:write",
+  "schoolIds": ["5c8000cf-0000-0000-0000-00000000da01"]
+}
+
+###
+@token = {{devToken.response.body.access_token}}
+
+### 2. Save daily attendance for a set of students
+POST {{host}}/api/v1/schools/{{schoolId}}/attendance/daily
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "date": "2026-02-10",
+  "entries": [
+    { "studentId": "57000000-0000-0000-0000-000000000001", "code": "A" },
+    { "studentId": "57000000-0000-0000-0000-000000000002", "code": "P" },
+    { "studentId": "57000000-0000-0000-0000-000000000003", "code": "T", "minutesLate": 12, "note": "Bus delay" }
+  ]
+}
+
+### 3. Retrieve a student's attendance history (defaults to the current school year)
+GET {{host}}/api/v1/students/{{ada}}/attendance/history
+Authorization: Bearer {{token}}
+
+### 3b. History for an explicit school year
+GET {{host}}/api/v1/students/{{ada}}/attendance/history?schoolYear=2025-2026
+Authorization: Bearer {{token}}
+
+### 4. Chronic absenteeism status for a student
+GET {{host}}/api/v1/students/{{ada}}/attendance/chronic-absence
+Authorization: Bearer {{token}}

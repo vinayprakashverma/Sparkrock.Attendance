@@ -1,0 +1,40 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+
+[*.{cs,csx}]
+indent_size = 4
+dotnet_sort_system_directives_first = true
+csharp_using_directive_placement = outside_namespace:warning
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_prefer_braces = true:warning
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
+dotnet_style_readonly_field = true:warning
+dotnet_diagnostic.CA1062.severity = none
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA2007.severity = none
+# CLS compliance is irrelevant for a service that is never consumed as a library.
+dotnet_diagnostic.CA1014.severity = none
+# C#-only codebase: reserved-keyword parameter names (Date, Error) are not a concern.
+dotnet_diagnostic.CA1716.severity = none
+# Micro-optimisation suggestions — informational only.
+dotnet_diagnostic.CA1859.severity = suggestion
+dotnet_diagnostic.CA1873.severity = suggestion
+
+[tests/**.cs]
+# Underscored test method names are the xUnit idiom.
+dotnet_diagnostic.CA1707.severity = none
+# Test data / fixtures frequently use literals and static state.
+dotnet_diagnostic.CA1861.severity = none
+dotnet_diagnostic.CA2211.severity = none
+
+[*.{json,yml,yaml,csproj,props,targets}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false

@@ -1,0 +1,30 @@
+## .NET / build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.user
+*.suo
+.vs/
+artifacts/
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.coveragexml
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## Local secrets / env
+appsettings.*.local.json
+*.env
+.env
+
+## SQLite scratch files
+*.db
+*.db-shm
+*.db-wal

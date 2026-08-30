@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sparkrock.Attendance.Domain\Sparkrock.Attendance.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

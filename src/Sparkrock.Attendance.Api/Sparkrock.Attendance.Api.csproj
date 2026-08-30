@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Composition root + HTTP surface. Thin controllers delegating to Application handlers. -->
+  <PropertyGroup>
+    <RootNamespace>Sparkrock.Attendance.Api</RootNamespace>
+    <AssemblyName>Sparkrock.Attendance.Api</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <UserSecretsId>sparkrock-attendance-api</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Sparkrock.Attendance.Application\Sparkrock.Attendance.Application.csproj" />
+    <ProjectReference Include="..\Sparkrock.Attendance.Infrastructure\Sparkrock.Attendance.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+    <PackageReference Include="Asp.Versioning.Mvc" />
+    <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sparkrock.Attendance.Api.IntegrationTests" />
+  </ItemGroup>
+
+</Project>

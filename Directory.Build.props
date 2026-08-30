@@ -1,0 +1,35 @@
+<Project>
+
+  <!--
+    Shared build settings for the NEW .NET 8 solution (Sparkrock.Attendance.*).
+
+    The retained legacy template project (Sparkrock-Attendance\Sparkrock-Attendance.csproj)
+    also inherits this file because MSBuild walks up the directory tree. It is deliberately
+    left untouched: every setting below is gated on the project being part of the new
+    solution, and central package management is disabled for anything else.
+  -->
+
+  <PropertyGroup>
+    <_IsNewSolutionProject>false</_IsNewSolutionProject>
+    <_IsNewSolutionProject Condition="$(MSBuildProjectName.StartsWith('Sparkrock.Attendance'))">true</_IsNewSolutionProject>
+
+    <!-- Off by default so the legacy project keeps classic PackageReference versions. -->
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(_IsNewSolutionProject)' == 'true'">
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Compiler warnings fail the build; analyzer (CAxxxx/IDExxxx) suggestions stay warnings. -->
+    <CodeAnalysisTreatWarningsAsErrors>false</CodeAnalysisTreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+</Project>
